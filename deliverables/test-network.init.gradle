@@ -1,0 +1,11 @@
+// Inherit configured JVM proxy settings into Robolectric's separate test JVM.
+allprojects {
+    tasks.withType(Test).configureEach {
+        maxHeapSize = '1200m'
+        maxParallelForks = 1
+        ['http.proxyHost','http.proxyPort','https.proxyHost','https.proxyPort','javax.net.ssl.trustStore','javax.net.ssl.trustStorePassword'].each { key ->
+            if (System.getProperty(key) != null) systemProperty key, System.getProperty(key)
+        }
+        systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+    }
+}

@@ -1,0 +1,140 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 2860b80..19948c5 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -26,7 +26,7 @@ android {
+         applicationId = "me.rerere.rikkahub"
+         minSdk = 26
+         targetSdk = 37
+-        versionCode = 194
++        versionCode = providers.environmentVariable("FLOATINGFIX_VERSION_CODE").orNull?.toInt() ?: 194
+         versionName = "3.1.1"
+ 
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+@@ -84,6 +84,12 @@ android {
+         }
+         debug {
+             applicationIdSuffix = ".debug"
++            signingConfig = signingConfigs.getByName("debug").apply {
++                storeFile = file(requireNotNull(System.getenv("FLOATINGFIX_KEYSTORE")))
++                storePassword = requireNotNull(System.getenv("FLOATINGFIX_STORE_PASSWORD"))
++                keyAlias = "rikkahub-floatingfix"
++                keyPassword = requireNotNull(System.getenv("FLOATINGFIX_KEY_PASSWORD"))
++            }
+             buildConfigField("String", "VERSION_NAME", "\"${android.defaultConfig.versionName}\"")
+             buildConfigField("String", "VERSION_CODE", "\"${android.defaultConfig.versionCode}\"")
+         }
+@@ -361,3 +367,8 @@ dependencies {
+     debugImplementation(libs.androidx.ui.tooling)
+     debugImplementation(libs.androidx.ui.test.manifest)
+ }
++
++// No upstream Firebase credentials are available or required by this private debug build.
++tasks.matching { it.name == "processGithubDebugGoogleServices" }.configureEach {
++    enabled = false
++}
+diff --git a/app/src/debug/AndroidManifest.xml b/app/src/debug/AndroidManifest.xml
+new file mode 100644
+index 0000000..84ee653
+--- /dev/null
++++ b/app/src/debug/AndroidManifest.xml
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="utf-8"?>
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
++  <application android:label="RikkaHub FloatingFix" tools:replace="android:label">
++    <meta-data android:name="firebase_analytics_collection_deactivated" android:value="true" />
++    <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false" />
++    <meta-data android:name="firebase_data_collection_default_enabled" android:value="false" />
++  </application>
++</manifest>
+diff --git a/app/src/debug/res/values/floatingfix_firebase.xml b/app/src/debug/res/values/floatingfix_firebase.xml
+new file mode 100644
+index 0000000..8617c1d
+--- /dev/null
++++ b/app/src/debug/res/values/floatingfix_firebase.xml
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <!-- Offline test identifiers only. No upstream or user Firebase credentials. -->
++    <string name="google_app_id" translatable="false">1:000000000000:android:0000000000000000</string>
++    <string name="google_api_key" translatable="false">AIzaSy000000000000000000000000000000000</string>
++    <string name="project_id" translatable="false">rikkahub-floatingfix-local</string>
++    <string name="gcm_defaultSenderId" translatable="false">000000000000</string>
++</resources>
+diff --git a/app/src/debug/res/xml/shortcuts.xml b/app/src/debug/res/xml/shortcuts.xml
+new file mode 100644
+index 0000000..b13a80b
+--- /dev/null
++++ b/app/src/debug/res/xml/shortcuts.xml
+@@ -0,0 +1,38 @@
++<?xml version="1.0" encoding="utf-8"?>
++<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
++    <shortcut
++        android:shortcutId="camera"
++        android:enabled="true"
++        android:icon="@drawable/ic_lucide_camera"
++        android:shortcutShortLabel="@string/shortcut_take_picture"
++        android:shortcutLongLabel="@string/shortcut_take_picture">
++        <intent
++            android:targetPackage="me.rerere.rikkahub.debug"
++            android:action="android.intent.action.VIEW"
++            android:targetClass="me.rerere.rikkahub.ui.activity.ShortcutHandlerActivity"
++            android:data="rikkahub://shortcut" />
++        <categories android:name="android.shortcut.conversation" />
++    </shortcut>
++    <shortcut
++        android:shortcutId="translator"
++        android:enabled="true"
++        android:icon="@drawable/ic_translate"
++        android:shortcutShortLabel="@string/translator_page_title"
++        android:shortcutLongLabel="@string/translator_page_title">
++        <intent
++            android:targetPackage="me.rerere.rikkahub.debug"
++            android:action="me.rerere.rikkahub.action.TRANSLATE"
++            android:targetClass="me.rerere.rikkahub.RouteActivity" />
++    </shortcut>
++    <shortcut
++        android:shortcutId="media_creation"
++        android:enabled="true"
++        android:icon="@drawable/ic_media_creation"
++        android:shortcutShortLabel="@string/shortcut_media_creation"
++        android:shortcutLongLabel="@string/shortcut_media_creation">
++        <intent
++            android:targetPackage="me.rerere.rikkahub.debug"
++            android:action="me.rerere.rikkahub.action.MEDIA_CREATION"
++            android:targetClass="me.rerere.rikkahub.RouteActivity" />
++    </shortcut>
++</shortcuts>
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index e88df7d..3a3f90a 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -28,6 +28,15 @@ dependencyResolutionManagement {
+         mavenCentral()
+         maven("https://jitpack.io")
+         mavenLocal()
++        exclusiveContent {
++            forRepository {
++                maven {
++                    name = "FloatingFix"
++                    url = uri("../../patched-maven")
++                }
++            }
++            filter { includeGroup("io.github.petterpx") }
++        }
+     }
+ }
+ 
+diff --git a/web-ui/package.json b/web-ui/package.json
+index e607fb2..fb36ab3 100644
+--- a/web-ui/package.json
++++ b/web-ui/package.json
+@@ -3,7 +3,7 @@
+   "private": true,
+   "type": "module",
+   "scripts": {
+-    "build": "react-router build && tsx copy.ts",
++    "build": "react-router build && node --import tsx copy.ts",
+     "dev": "react-router dev",
+     "start": "react-router-serve ./build/server/index.js",
+     "typecheck": "react-router typegen && tsc",

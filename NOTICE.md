@@ -1,0 +1,1 @@
+非官方修改，2026-10-25。RikkaHub: https://github.com/rikkahub/rikkahub，AGPL-3.0，见 LICENSE；FloatingX: https://github.com/Petterpx/FloatingX，MIT，Copyright (c) 2021 Petterp，见 licenses/FloatingX-MIT.txt。保留源码中的原作者声明。修改为 FloatingX 首次定位补丁及隔离构建配置。完整对应源码在本 Release 的 Corresponding-Source.zip；固定源码获取配置及补丁位于同一 tag。上游历史 POM Apache 声明与 LICENSE 不一致，以实际 MIT 许可原文为准。

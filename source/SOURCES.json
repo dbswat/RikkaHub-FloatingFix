@@ -1,0 +1,15 @@
+{
+  "RikkaHub": {
+    "repository": "https://github.com/rikkahub/rikkahub",
+    "tag": "3.1.1",
+    "commit": "ad2c4430d50ba52392b2941367f98ef59614cb73"
+  },
+  "FloatingX": {
+    "repository": "https://github.com/Petterpx/FloatingX",
+    "tag": "3.0.0",
+    "commit": "e4abf8cb6fd5a54cbacb1926a5cf827a68a00623"
+  },
+  "material-color-utilities": {
+    "commit": "5b3618b16fdc3825e21d5679bafd144662088ea1"
+  }
+}

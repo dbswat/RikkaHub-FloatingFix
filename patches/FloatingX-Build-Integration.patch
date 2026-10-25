@@ -1,0 +1,49 @@
+diff --git a/build.gradle b/build.gradle
+index c9f5609..548d629 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -8,4 +8,17 @@ plugins {
+     alias(libs.plugins.android.lirary) apply false
+     alias(libs.plugins.android.application) apply false
+     alias(libs.plugins.jetbrains.kotlin.android) apply false
+-}
+\ No newline at end of file
++}
++// Private, isolated build output; never publish this patch to a public repository.
++subprojects {
++    plugins.withId('com.vanniktech.maven.publish') {
++        publishing {
++            repositories {
++                maven {
++                    name = 'FloatingFix'
++                    url = uri(rootProject.file('../../patched-maven'))
++                }
++            }
++        }
++    }
++}
+diff --git a/gradle/wrapper/gradle-wrapper.properties b/gradle/wrapper/gradle-wrapper.properties
+index 86ba01f..b480435 100644
+--- a/gradle/wrapper/gradle-wrapper.properties
++++ b/gradle/wrapper/gradle-wrapper.properties
+@@ -1,6 +1,6 @@
+ #Sat Aug 23 08:47:37 CST 2025
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionUrl=https\:////services.gradle.org/distributions/gradle-8.14.3-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+ zipStoreBase=GRADLE_USER_HOME
+ zipStorePath=wrapper/dists
+diff --git a/settings.gradle b/settings.gradle
+index c0a707d..456dcc0 100644
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -18,7 +18,7 @@ dependencyResolutionManagement {
+     }
+ }
+ rootProject.name = "FloatingX"
+-include ':app'
++if (!providers.gradleProperty('floatingFixLibrariesOnly').isPresent()) include ':app'
+ include ':floatingx-core'
+ include ':floatingx-scope'
+ include ':floatingx-app'

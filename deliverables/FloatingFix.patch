@@ -1,0 +1,68 @@
+diff --git a/floatingx-system/src/main/kotlin/com/petterp/floatingx/system/container/FxWindowContainer.kt b/floatingx-system/src/main/kotlin/com/petterp/floatingx/system/container/FxWindowContainer.kt
+index a8b2f18..ab194ed 100644
+--- a/floatingx-system/src/main/kotlin/com/petterp/floatingx/system/container/FxWindowContainer.kt
++++ b/floatingx-system/src/main/kotlin/com/petterp/floatingx/system/container/FxWindowContainer.kt
+@@ -212,6 +212,11 @@ public class FxWindowContainer(
+     override fun setContentVisible(visible: Boolean) {
+         contentVisibleRequested = visible
+         contentView?.visibility = if (visible) View.VISIBLE else View.INVISIBLE
++        // Bootstrap the first WindowManager traversal before content has a size.
++        // LocationFeature applies the requested anchor when the size callback arrives.
++        if (visible && !positioned) {
++            applyLayout(posX, posY, lastGravity, isLtr)
++        }
+         visibility = if (visible && positioned) View.VISIBLE else View.GONE
+     }
+ 
+diff --git a/floatingx-system/src/test/kotlin/com/petterp/floatingx/system/FxWindowContainerTest.kt b/floatingx-system/src/test/kotlin/com/petterp/floatingx/system/FxWindowContainerTest.kt
+index 6babf55..e2890be 100644
+--- a/floatingx-system/src/test/kotlin/com/petterp/floatingx/system/FxWindowContainerTest.kt
++++ b/floatingx-system/src/test/kotlin/com/petterp/floatingx/system/FxWindowContainerTest.kt
+@@ -59,10 +59,11 @@ class FxWindowContainerTest {
+     }
+ 
+     @Test
+-    fun `window stays gone until first layout is applied`() {
++    fun `first show bootstraps positioning and hide still removes the window`() {
+         val c = container()
+-        c.setContentVisible(true)
+         assertEquals(View.GONE, c.visibility)
++        c.setContentVisible(true)
++        assertEquals(View.VISIBLE, c.visibility)
+         c.setBounds(1080, 1920)
+         c.applyLayout(10f, 20f, FxGravity.TOP_START, ltr = true)
+         assertEquals(View.VISIBLE, c.visibility)
+@@ -71,6 +72,33 @@ class FxWindowContainerTest {
+         assertEquals(View.INVISIBLE, c.contentView!!.visibility)
+     }
+ 
++    @Test
++    @Config(sdk = [30])
++    fun `unmeasured first show attaches then resolves the requested anchor`() {
++        val c = FxWindowContainer(context, wm, lp(), null)
++        c.setBounds(1080, 1920)
++        c.setContent(View(context).apply { layoutParams = ViewGroup.LayoutParams(100, 50) })
++        assertEquals(0f, c.contentSize().width, 0f)
++        wm.addView(c, c.windowParams)
++        c.isAttachedToWm = true
++        c.onContentSizeChanged = {
++            c.applyLayout(960f, 30f, FxGravity.TOP_END, true)
++        }
++        c.setContentVisible(true)
++        assertEquals(View.VISIBLE, c.visibility)
++        measureAndLayout(c)
++        assertEquals(100f, c.contentSize().width, 0f)
++        assertEquals(Gravity.TOP or Gravity.RIGHT, c.windowParams.gravity)
++        assertEquals(20, c.windowParams.x)
++        c.setContentVisible(false)
++        assertEquals(View.GONE, c.visibility)
++        assertFalse(c.hitTest(20f, 20f))
++        c.setContentVisible(true)
++        assertEquals(20, c.windowParams.x)
++        wm.removeViewImmediate(c)
++        c.isAttachedToWm = false
++    }
++
+     @Test
+     fun `applyLayout writes layout params and updates the window when attached`() {
+         val c = container()

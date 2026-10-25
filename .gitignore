@@ -1,0 +1,14 @@
+sources/
+patched-maven/
+evidence/
+**/.gradle/
+**/build/
+**/node_modules/
+**/local.properties
+.env*
+*.p12
+*.jks
+*.keystore
+*password*
+*.apk
+*.zip

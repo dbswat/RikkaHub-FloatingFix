@@ -1,0 +1,36 @@
+{
+  "modules": [
+    {
+      "module": "floatingx-core",
+      "tests": 142,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "floatingx-system",
+      "tests": 63,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "floatingx-compose",
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "floatingx-app",
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "total_tests": 262,
+  "failures": 0,
+  "errors": 0,
+  "new_api30_case_executed": true
+}
