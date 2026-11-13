@@ -1,0 +1,60 @@
+diff --git a/app/src/test/java/me/rerere/rikkahub/data/ai/tools/PhoneUseToolTest.kt b/app/src/test/java/me/rerere/rikkahub/data/ai/tools/PhoneUseToolTest.kt
+index 0d69b82..48c1b21 100644
+--- a/app/src/test/java/me/rerere/rikkahub/data/ai/tools/PhoneUseToolTest.kt
++++ b/app/src/test/java/me/rerere/rikkahub/data/ai/tools/PhoneUseToolTest.kt
+@@ -240,12 +240,42 @@ class PhoneUseToolTest {
+         assertNull(phoneUseActionOf(""))
+     }
+ 
++    @Test
++    fun `screenshot yields overlays and restores them on success and failure`() = runTest {
++        manager.attach(controller)
++        call { put("action", "screenshot") }
++        assertEquals(listOf(true), controller.actingDuringScreenshot)
++        assertFalse(manager.acting.value)
++        controller.screenshotFailure = IllegalStateException("capture rejected")
++        val error = runCatching { call { put("action", "screenshot") } }.exceptionOrNull()
++        assertEquals("capture rejected", error?.message)
++        assertEquals(listOf(true, true), controller.actingDuringScreenshot)
++        assertFalse(manager.acting.value)
++    }
++
++    @Test
++    fun `long press yields overlays and restores them when gesture fails`() = runTest {
++        manager.attach(controller)
++        controller.afterGesture = { error("gesture rejected") }
++        val error = runCatching {
++            call {
++                put("action", "long_press")
++                put("x", 500)
++                put("y", 500)
++            }
++        }.exceptionOrNull()
++        assertEquals("gesture rejected", error?.message)
++        assertFalse(manager.acting.value)
++    }
++
+     private class FakeController(private val manager: PhoneUseManager) : PhoneController {
+         val gestures = mutableListOf<List<Float>>()
+         val actingDuringGesture = mutableListOf<Boolean>()
+         val keys = mutableListOf<PhoneKey>()
+         val texts = mutableListOf<Pair<Int?, String>>()
+         val opened = mutableListOf<String>()
++        val actingDuringScreenshot = mutableListOf<Boolean>()
++        var screenshotFailure: Exception? = null
+         var afterGesture: () -> Unit = {}
+ 
+         // 最上层的在前
+@@ -268,7 +298,11 @@ class PhoneUseToolTest {
+             truncated = false,
+         )
+ 
+-        override suspend fun screenshot(maxSide: Int) = ByteArray(0)
++        override suspend fun screenshot(maxSide: Int): ByteArray {
++            actingDuringScreenshot += manager.acting.value
++            screenshotFailure?.let { throw it }
++            return ByteArray(0)
++        }
+ 
+         override suspend fun gesture(fromX: Float, fromY: Float, toX: Float, toY: Float, durationMs: Long): Boolean {
+             gestures += listOf(fromX, fromY, toX, toY)

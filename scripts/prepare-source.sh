@@ -1,24 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
-root="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$root"
-[[ ! -e sources ]] || { echo 'sources already exists; stopped to preserve existing work'; exit 1; }
-mkdir sources
-python3 - <<'PYCODE'
-import json,subprocess
-from pathlib import Path
-r=json.loads(Path('source/SOURCES.json').read_text())
-for name,directory in [('RikkaHub','rikkahub'),('FloatingX','FloatingX')]:
- x=r[name];p='sources/'+directory
- subprocess.run(['git','init',p],check=True)
- subprocess.run(['git','-C',p,'remote','add','origin',x['repository']],check=True)
- subprocess.run(['git','-C',p,'fetch','--depth','1','origin',x['commit']],check=True)
- subprocess.run(['git','-C',p,'checkout','--detach','FETCH_HEAD'],check=True)
- assert subprocess.check_output(['git','-C',p,'rev-parse','HEAD'],text=True).strip()==x['commit']
-subprocess.run(['git','-C','sources/rikkahub','submodule','update','--init','--recursive'],check=True)
-for project,patch in [('FloatingX','FloatingFix.patch'),('FloatingX','FloatingX-Build-Integration.patch'),('rikkahub','RikkaHub-Integration.patch')]:
- subprocess.run(['git','-C','sources/'+project,'apply',str(Path('patches',patch).resolve())],check=True)
-PYCODE
-chmod +x sources/{rikkahub,FloatingX}/gradlew
-mkdir -p patched-maven
-echo 'Pinned patched source ready. No APK build was executed.'
+kit="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "$kit/sources"
+for spec in 'rikkahub https://github.com/rikkahub/rikkahub e033a47d395fe57d16db2144069c3abdb7117547' 'FloatingX https://github.com/Petterpx/FloatingX e4abf8cb6fd5a54cbacb1926a5cf827a68a00623'; do
+ read -r name url commit <<<"$spec"
+ target="$kit/sources/$name"
+ [[ ! -e $target ]] || { echo "Refusing to overwrite existing source: $target" >&2; exit 1; }
+ git clone "$url" "$target"
+ git -C "$target" checkout --detach "$commit"
+ done
+git -C "$kit/sources/FloatingX" apply "$kit/patches/FloatingFix.patch"
+git -C "$kit/sources/FloatingX" apply "$kit/patches/FloatingX-Build-Integration.patch"
+git -C "$kit/sources/rikkahub" apply "$kit/patches/RikkaHub-Integration.patch"
+git -C "$kit/sources/rikkahub" apply "$kit/patches/PhoneUse-Regression-Tests.patch"
+git -C "$kit/sources/rikkahub" apply "$kit/patches/PhoneUse-Runtime-Smoke.patch"

@@ -1,0 +1,61 @@
+diff --git a/app/src/androidTest/java/me/rerere/rikkahub/phoneuse/PhoneUseRuntimeSmokeTest.kt b/app/src/androidTest/java/me/rerere/rikkahub/phoneuse/PhoneUseRuntimeSmokeTest.kt
+new file mode 100644
+index 0000000..83dc7ed
+--- /dev/null
++++ b/app/src/androidTest/java/me/rerere/rikkahub/phoneuse/PhoneUseRuntimeSmokeTest.kt
+@@ -0,0 +1,55 @@
++package me.rerere.rikkahub.phoneuse
++
++import android.graphics.BitmapFactory
++import androidx.test.ext.junit.runners.AndroidJUnit4
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.flow.filterNotNull
++import kotlinx.coroutines.flow.first
++import kotlinx.coroutines.runBlocking
++import kotlinx.coroutines.withTimeout
++import org.junit.Assert.assertTrue
++import org.junit.Test
++import org.junit.runner.RunWith
++import org.koin.core.context.GlobalContext
++
++/** Run only on an empty API30 test emulator with this app's accessibility service enabled. */
++@RunWith(AndroidJUnit4::class)
++class PhoneUseRuntimeSmokeTest {
++    @Test
++    fun settingsObserveGestureTextAndScreenshot() = runBlocking {
++        val manager = GlobalContext.get().get<PhoneUseManager>()
++        val controller = withTimeout(60_000) { manager.controller.filterNotNull().first() }
++        assertTrue(controller.openApp("com.android.settings"))
++        delay(3_000)
++        val screen = controller.captureScreen()
++        assertTrue(screen.packages.any { it.startsWith("com.android.settings") })
++        assertTrue(screen.elements.isNotEmpty())
++        println("PHONE_RUNTIME_OBSERVE=PASS elements=${screen.elements.size}")
++        val screenshot = controller.screenshot(720)
++        val image = BitmapFactory.decodeByteArray(screenshot, 0, screenshot.size)
++        assertTrue(image != null && image.width > 0 && image.height > 0)
++        println("PHONE_RUNTIME_SCREENSHOT=PASS")
++        val search = screen.elements.first { it.label.contains("search", ignoreCase = true) }
++        val x = (search.left + search.right) / 2f
++        val y = (search.top + search.bottom) / 2f
++        assertTrue(controller.gesture(x, y, x, y, 100))
++        delay(2_000)
++        val inputScreen = controller.captureScreen()
++        val input = inputScreen.elements.first { it.editable }
++        assertTrue(controller.setText(input.index, "wifi"))
++        delay(1_000)
++        assertTrue(controller.captureScreen().elements.any { it.label.contains("wifi", ignoreCase = true) })
++        println("PHONE_RUNTIME_TAP_AND_TEXT=PASS")
++        val ix = (input.left + input.right) / 2f
++        val iy = (input.top + input.bottom) / 2f
++        assertTrue(controller.gesture(ix, iy, ix, iy, 800))
++        println("PHONE_RUNTIME_LONG_PRESS=PASS")
++        assertTrue(controller.pressKey(PhoneKey.BACK))
++        assertTrue(controller.openApp("com.android.settings"))
++        delay(2_000)
++        val current = controller.captureScreen()
++        assertTrue(controller.gesture(current.width * 0.5f, current.height * 0.8f,
++            current.width * 0.5f, current.height * 0.3f, 500))
++        println("PHONE_RUNTIME_SWIPE=PASS")
++    }
++}

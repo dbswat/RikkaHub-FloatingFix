@@ -1,178 +1,106 @@
-> 历史构建报告，未重新构建或重跑测试。新增真机核心验证见 TEST-REPORT.md。
-> 许可纠正：以源文件 LICENSE 为准；FloatingX 实际为 MIT，历史 POM 的 Apache 标注不能替代许可证。
+# 3.2.0 / 197 构建报告归档说明
 
-# RikkaHub 3.1.1 后台悬浮窗修复版构建报告
+以下为已交付构建的原始报告正文。本次归档仅重新核对既有 APK、哈希、签名和源码，不重新开发、编译或重跑其 289 项历史测试。原报告的“实机待验证”“未发布”是构建当时状态；本次用户确认与当前发布状态分别以 TEST-REPORT.md、ARCHIVE-STATUS.md 为准。Release 中应保留原始 Build-and-Test-Report.md 的字节和 SHA-256。
 
-日期：2026-10-25（北京时间）。构建、静态验收已成功；一加 8T / 氢 OS 11 真机验证为 **REAL_DEVICE_TEST_PENDING**。
+---
 
-## 主成品
+# RikkaHub 3.2.0 FloatingFix 构建与验证报告
 
-- 文件：`RikkaHub-3.1.1-FloatingFix-arm64-debug.apk`
-- 文件大小：59,418,158 字节（56.67 MiB）
-- SHA256：`f51d47092f56f85ed55e29e18fcacc8d40d0bdb3b75c0b65f91ded158eaa298d`
-- applicationId：`me.rerere.rikkahub.debug`
-- versionName：3.1.1；versionCode：194。
-- minSdk：26；targetSdk：37；compileSdk：37.2。
-- 架构：arm64-v8a，13 个 ARM64 `.so`；实际构建输出元数据的 ABI filter 为 arm64-v8a。
-- 应用名：RikkaHub FloatingFix；Debug / debuggable 构建。
-- 原始 Gradle 输出：`sources/rikkahub/app/build/outputs/apk/github/debug/app-github-arm64-v8a-debug.apk`。已复制并重命名交付，字节未更改。
-- Gradle 还生成了 x86_64 和 universal APK；交付的是更适合设备 A 的 arm64 版本。
+日期：2026-11-13（北京时间）。本轮实际重新编译并使用原证书签名；不是旧 APK 改版本号。
 
-## 固定源码
+## 成品与升级条件
 
-| 项目 | 仓库 / tag | commit |
-|---|---|---|
-| RikkaHub | https://github.com/rikkahub/rikkahub / 3.1.1 | `ad2c4430d50ba52392b2941367f98ef59614cb73` |
-| FloatingX | https://github.com/Petterpx/FloatingX / 3.0.0 | `e4abf8cb6fd5a54cbacb1926a5cf827a68a00623` |
-| material-color-utilities 子模块 | 官方父仓库固定版本 | `5b3618b16fdc3825e21d5679bafd144662088ea1` |
-
-仅操作隔离工作目录，没有推送官方仓库、修改用户其他项目或访问设备 A。
-
-## 工具链
-
-| 项目 | 实测版本 / 设置 |
+| 项目 | 本轮实际结果 |
 |---|---|
-| JDK | Eclipse Temurin 21.0.13+9，Java/Kotlin 字节码目标 17 |
-| RikkaHub | Gradle 9.6.0 / AGP 9.4.0 / Kotlin 2.4.21 |
-| FloatingX | Gradle 8.14.3 / AGP 8.13.2 / Kotlin 2.2.21 |
-| Android 平台 | FloatingX 36；RikkaHub 库模块 37.0、app 37.2 |
-| Build Tools | 安装 35.0.0、36.0.0、37.0.0；APK 验收使用 37.0.0 |
-| 原生工具 | NDK 28.2.13676358 / CMake 3.22.1 |
-| 前端 | Node 24.22.1 / pnpm 11.25.0，frozen-lockfile |
-| 云端资源设置 | Gradle worker 2；FloatingX heap 2500m，RikkaHub heap 4g；主应用 Kotlin in-process |
+| APK | RikkaHub-3.2.0-FloatingFix-arm64-debug.apk |
+| 大小 | 60,504,445 字节 |
+| SHA-256 | `c9644972dac92d951c23fed04f80bb97c886c5774e817d1b5f0e1974abf90637` |
+| 包名 | me.rerere.rikkahub.debug |
+| 版本 | 3.2.0 / 197，旧版 3.1.1 / 194 |
+| Android | minSdk 26 / targetSdk 37 / compileSdk 37.2 |
+| 原生库 | 仅 arm64-v8a，13 个 .so |
+| 签名 | APK v2 有效，单一原签名者 |
+| 证书 SHA-256 | `7fdd637503c73726b593a1c713970590bf374946ec780c4d66298f2143a1d8a6` |
+| 升级条件 | 同包名、同原证书、递增 versionCode：PASS |
+| 一加 8T 覆盖升级及旧数据 | REAL_DEVICE_PENDING |
 
-未升级项目主要依赖。Gradle 安装包通过公开下载取得，实际执行与项目 wrapper 指定的版本一致。
+证书值来自私有维护仓库；先验证原密钥身份，再独立对最终 APK 执行 apksigner。没有生成替代密钥。Room 数据库声明在官方 3.1.1 与 3.2.0 中均为 schema 32，相关工厂与迁移未被本补丁修改；这属于源码证据，不等同于用户数据实测。
 
-## 修复与代码审查
+## 固定源码与变更
 
-只在 FloatingX `FxWindowContainer.setContentVisible()` 中增加：
+- RikkaHub 官方 tag 3.2.0：`e033a47d395fe57d16db2144069c3abdb7117547`。
+- FloatingX 官方 tag 3.0.0：`e4abf8cb6fd5a54cbacb1926a5cf827a68a00623`。
+- 隔离工作目录和本地分支；未推送远端、创建 PR 或发布 Release。
+- 保留原 FloatingFix 5 行生产修复，构建集成沿用隔离 Maven、原 Debug 签名、独立应用名/快捷方式和 Firebase 离线配置。默认 versionCode 改为 197，versionName 保留官方 3.2.0。
+- Phone Use、ChatFloatingWindows、后台生成、模型配置与数据业务代码保持官方 3.2.0 原样。新增两个 Phone Use 异常恢复单测与独立的无障碍运行测试（仅编译，NOT_RUN），没有加入新的运行依赖。
 
-```kotlin
-if (visible && !positioned) {
-    applyLayout(posX, posY, lastGravity, isLtr)
-}
-```
+详细路径与兼容性评审见 Compatibility-Review.md；补丁与对应源码一并提供。
 
-窗口初始仍为 GONE，主动 hide 仍是内容 INVISIBLE / 根窗口 GONE。新逻辑只在用户请求显示且首次定位未完成时运行。
+## 实际构建
 
-- `applyLayout` 不调用 `setContentVisible`，没有直接递归；首次定位标志在请求 WindowManager 更新前置位。
-- `wm.updateViewLayout` 仍受 `isAttachedToWm` 保护，未附加时只记录布局参数。
-- 尺寸为零时沿用 `WindowLayoutMath` 的 TOP|LEFT 回退；非零尺寸回调仍经 LocationFeature 计算用户配置的最终锚点。
-- 已定位后的 hide/show 不重复执行引导分支。旋转及内容尺寸变化继续使用原有重定位路径。
-- 本补丁会覆盖所有 FloatingX 系统宿主使用场景，包括聊天/TTS 系统浮窗；未修改应用层生成生命周期或 UI 框架。
-- 首帧左上角闪烁、气泡展开、TTS 与真实 WMS 行为不能由静态检查保证，须真机验收。
+JDK Temurin 21.0.13+9；FloatingX Gradle 8.14.3 / AGP 8.13.2 / Kotlin 2.2.21；RikkaHub Gradle 9.6.0 / AGP 9.4.0 / Kotlin 2.4.21；Node 24.22.1 / pnpm 11.25.0。SDK 36、37.0、37.2，Build Tools 35/37，NDK 28.2.13676358，CMake 3.22.1。未降低上游 compileSdk 或更换主要依赖。
 
-`FloatingFix.patch` 同时保存修复与回归测试调整。另有独立构建集成补丁，便于升级时单独审查。
-
-## 补丁真正进入 APK 的证据
-
-1. 使用 FloatingX 3.0.0 原始源码构建全部相关模块，并只发布至工程内部 `patched-maven/`，未执行公共发布任务。
-2. RikkaHub settings 使用 `exclusiveContent`，所有 `io.github.petterpx` 坐标只能从该隔离仓库解析，版本目录统一为 3.0.0。
-3. RikkaHub 的 common 实际使用 floatingx-app / compose / system，core 为传递依赖。四者依赖审计均通过，AAR 路径和 SHA256 保存在 `evidence/dependency-verification.log`，与本地源码构建产物逐一匹配。
-4. 编译出的 system AAR 经 javap 检查，确认新增分支和调用存在。
-5. **最终 APK 的 classes37.dex** 中，`FxWindowContainer.setContentVisible(Z)V` 含 visible 判断、positioned 判断及 `applyLayout(FFL...FxGravity;Z)V` 调用。保存完整方法反汇编，未使用仅有文字标记的间接证明。
-
-system AAR SHA256：`07737f18db7b08c6f9e28442302a04ddca5f9232a64f320490fd4155b25f035f`。
-
-## 实际构建与验证命令
-
-环境变量提供 JDK/SDK 路径、隔离 GRADLE_USER_HOME、当前云端代理及专用签名。密码没有打印或写入源码。
-
-```bash
-# FloatingX（使用同版本 Gradle 8.14.3）
-gradle -PfloatingFixLibrariesOnly -PversionName=3.0.0 -PversionCode=1 \
-  :floatingx-core:publishAllPublicationsToFloatingFixRepository \
-  :floatingx-system:publishAllPublicationsToFloatingFixRepository \
-  :floatingx-compose:publishAllPublicationsToFloatingFixRepository \
-  :floatingx-app:publishAllPublicationsToFloatingFixRepository \
-  :floatingx-scope:publishAllPublicationsToFloatingFixRepository
-# 结果：BUILD SUCCESSFUL，165 个任务实际执行。
-
-# RikkaHub（同 wrapper 指定的 Gradle 9.6.0，官方 Github Debug 任务）
-gradle --no-daemon --no-configuration-cache --max-workers=2 \
-  -Dorg.gradle.jvmargs='-Xmx4g -Dfile.encoding=UTF-8' \
-  -Pkotlin.compiler.execution.strategy=in-process assembleGithubDebug --stacktrace
-# 最终结果：BUILD SUCCESSFUL in 52s；312 tasks，20 executed / 292 up-to-date。
-# 复用的是此前本任务中真正执行的编译结果，不是预先存在的官方 APK。
-
-gradle -I deliverables/dependency-evidence.init.gradle \
-  :app:floatingFixDependencyEvidence :app:dependencyInsight \
-  --configuration githubDebugRuntimeClasspath --dependency floatingx
-# 结果：BUILD SUCCESSFUL，四个 FLOATINGFIX_VERIFIED。
-
-deliverables/verify-apk.sh <实际 APK 路径>
-# 结果：exit 0，static_apk_verified=true。
-```
-
-完整实际日志保存在工程归档 evidence/。可复用脚本 `build-debug.sh` 在完整环境中调用两份官方 wrapper，构建后再独立执行依赖审计。
-
-## 本次环境及集成调整
-
-- FloatingX wrapper 的 `https:////` 地址修正为正常下载地址，保持 Gradle 8.14.3；只构建库时跳过 demo app。
-- 显式传入固定版本，避免上游脚本从错误当前目录读取 Git 版本号。
-- FloatingX 与 RikkaHub 的首次并行初始化遇到共享 Gradle cache 锁，改为顺序执行，不重复下载已取得依赖。
-- 旧 sdkmanager 将 Android 37.2 包解压为嵌套目录；将官方包内部完整 37.2 目录移至平台根目录，未改 android.jar 或项目 compileSdk。以后应使用能正确安装该平台的 SDK 管理工具。
-- 前端 `tsx copy.ts` 在本云端 IPC 限制下失败，改为等价的 `node --import tsx copy.ts`；frozen lockfile 未升级。
-- 自编依赖审计最初使用旧式解析 API，触发 AGP 9 多产物歧义；已改为按 FloatingX 模块及 AAR 类型筛选，并移至 APK 构建后执行。修正后的审计真实通过。
-- 上一轮中断留下异常 JDK image transform 缓存；隔离该单项缓存并重新生成后构建成功。没有因此换 JDK 或改业务源码。
-- 验收脚本已适配 Build Tools 37 的 `V2 Signer` 输出格式，并对真实 APK 完整运行通过。
-
-## 签名与长期升级
-
-- APK v2 签名：有效；Android 11 支持。v1/v3/v4 未启用，未使用 SourceStamp。
-- 专用测试 RSA 3072 位私钥，PKCS12，alias `rikkahub-floatingfix`。
-- 证书 SHA256：`7fdd637503c73726b593a1c713970590bf374946ec780c4d66298f2143a1d8a6`。
-- 证书 SHA1：`76a6f337b9d148ae858d50bf6d16bdcad784ceda`。
-- 已独立交付加密 keystore 备份 ZIP 与单独密码文件，未放入工程归档或公共仓库。用户需下载并自持备份；不能依赖临时云端目录。
-- 后续相同包名、同一私钥、合规递增 versionCode 时具备覆盖升级条件。本版 194，未来使用 `FLOATINGFIX_VERSION_CODE` 指定更大整数。
-- 尚未执行重复安装/覆盖升级真机测试。签名不同的既有 Debug 包不能直接被本包覆盖。
-
-## 正式版隔离及凭据检查
-
-- 正式版 `me.rerere.rikkahub` 未操作，未卸载、覆盖、清数据或改变权限。
-- 测试版独立包名、独立数据目录，无 sharedUserId。
-- 最终 Manifest 中全部六个 Provider authorities 均以前缀 `me.rerere.rikkahub.debug.` 开头，包括 FloatingX/Firebase/启动与文件 Provider。
-- Debug 静态快捷方式三处 targetPackage 均为测试包，避免误进入正式版。
-- 共存配置静态检查通过；**未实际连接设备安装**。共享官方隐式 URI/action 可能弹出选择器，不构成安装冲突，详见 UPDATE-GUIDE.md。
-- 无 Root 需求。未连接设备 A、Termux 或生产 MCP。
-- 未使用用户 API 密钥、模型/MCP 配置或聊天数据。Firebase 使用明确的离线测试标识，并关闭统计/崩溃及默认数据收集；没有上游真实 Firebase 凭据。
-
-## JVM 回归与覆盖限制
-
-四个模块 JVM/Robolectric 测试全部成功，共 **262** 项，0 失败、0 错误。
-
-| 模块 | 测试数 | 失败 | 跳过 |
-|---|---:|---:|---:|
-| floatingx-core | 142 | 0 | 0 |
-| floatingx-system | 63 | 0 | 0 |
-| floatingx-compose | 25 | 0 | 0 |
-| floatingx-app | 32 | 0 | 0 |
-
-新增 API 30 用例 `unmeasured first show attaches then resolves the requested anchor` 已实际执行通过；覆盖首次内容尺寸为零、show 破环、尺寸回调后最终锚点、hide/show、命中测试及摘除窗口。原有测试继续覆盖系统宿主、尺寸变化、旋转、键盘/返回键、cancel/release、Compose 和 app 宿主。
-
-实际测试命令：
-
-```bash
-gradle -PfloatingFixLibrariesOnly -PversionName=3.0.0 -PversionCode=1 \
-  -I deliverables/test-network.init.gradle \
-  :floatingx-core:testDebugUnitTest :floatingx-system:testDebugUnitTest \
-  :floatingx-compose:testDebugUnitTest :floatingx-app:testDebugUnitTest
-```
-
-结果：BUILD SUCCESSFUL in 4m 17s；136 个任务，127 executed / 9 up-to-date。JUnit XML 原件保存在 evidence/tests/。
-
-没有运行完整 RikkaHub 全量 test/lint；未启动图形 Android 模拟器，也未安装到实机。Robolectric 是 JVM 仿真测试，不能写成真实 Android 运行测试。
-
-| 验收项目 | 结论 |
+| 构建 | 实际结果 |
 |---|---|
-| APK ZIP CRC / aapt 解析 / zipalign | PASS |
-| 包名、minSdk、arm64 库 | PASS |
-| apksigner、签名连续性指纹 | PASS |
-| 实际 FloatingX 依赖 AAR 路径和哈希 | PASS |
-| 最终 APK 补丁 DEX 指令 | PASS |
-| Bash 语法 / Python 语法 / git diff --check | PASS |
-| check-upstream.sh 远端升级分支实跑 | NOT_RUN（仅语法与 --help 检查） |
-| Android 图形/运行时安装测试 | NOT_RUN |
-| 一加 8T / Android 11 真机 | REAL_DEVICE_TEST_PENDING |
+| pnpm frozen-lockfile / 前端构建 | PASS |
+| FloatingX 五模块构建并写入本地 Maven | PASS，5m32s，165 个任务全部执行 |
+| assembleGithubDebug | PASS，8m8s，293 个任务，289 executed / 4 up-to-date |
+| 实际 FloatingX 依赖审计 | PASS，18s，四个模块均 FLOATINGFIX_VERIFIED |
 
-真机必须进一步核对 APPLICATION_OVERLAY 注册、mViewVisibility=VISIBLE、mHasSurface=true、mDrawState=HAS_DRAWN、isVisible=true、非零尺寸；同时观察气泡、展开面板、后台生成、触摸透传、关闭释放、旋转及首帧闪烁。未经这些检查不能声称故障已真正修复。
+本轮处理了：预装 Java 缺编译器、临时代理地址失效、JDK 代理证书信任、并行 Gradle 缓存锁。补齐完整 JDK、沿用运行环境代理与可信 CA、改为顺序构建后通过。没有禁用 TLS 验证。构建日志存在上游弃用警告，测试编译还提示一个无效的实验 API opt-in 标记，均未导致编译或测试失败。
+
+## 可执行验收结果
+
+| 项目 | 状态与证据 |
+|---|---|
+| 固定提交、版本配置、补丁/语法检查 | PASS，source-checks.json / git diff --check / bash -n |
+| 最终 APK ZIP CRC、aapt、zipalign | PASS |
+| 最终包名、版本、minSdk、ARM64 库 | PASS |
+| 最终 APK 签名有效且原证书一致 | PASS，signature.txt |
+| 最终 APK 修复 DEX | PASS，classes37.dex 的 setContentVisible 含 positioned 条件和 applyLayout 调用 |
+| 实际解析 AAR 与本地构建产物哈希一致 | PASS，app/core/system/compose 四模块 |
+| 修改版 system AAR 字节码 | PASS，javap 中有首次定位条件与调用 |
+| Phone Use 服务、BIND_ACCESSIBILITY_SERVICE 权限 | PASS，最终 Manifest |
+| Phone Use 窗口读取/手势/截图声明 | PASS，最终 APK 中 XML 的三项能力均为 true |
+| 完整 RikkaHub 全量单测 / lint | NOT_RUN；本轮执行下列定向测试 |
+| 一加 8T 氢 OS 11 的实际悬浮窗/跨应用 AI 操作 | REAL_DEVICE_PENDING |
+
+system AAR SHA-256：`07737f18db7b08c6f9e28442302a04ddca5f9232a64f320490fd4155b25f035f`。exclusiveContent 阻止回退到官方未修补 AAR；依赖审计和最终 DEX 两项独立核验均通过。
+
+## 本轮测试
+
+| 测试组 | 测试数 | 失败 / 错误 / 跳过 |
+|---|---:|---|
+| FloatingX core | 142 | 0 / 0 / 0 |
+| FloatingX system | 63 | 0 / 0 / 0 |
+| FloatingX compose | 25 | 0 / 0 / 0 |
+| FloatingX app | 32 | 0 / 0 / 0 |
+| PhoneUseToolTest | 15 | 0 / 0 / 0 |
+| ChatFloatingTrackerTest | 8 | 0 / 0 / 0 |
+| FloatingChatUiStateTest | 4 | 0 / 0 / 0 |
+| 合计 | **289** | **0 / 0 / 0** |
+
+FloatingX JVM/Robolectric 运行 2m53s；RikkaHub 定向测试运行 1m1s。包含 API30 首次未测量显示/最终定位/hide-show 回归；Phone Use 测试涵盖读取、点击坐标、滑动、输入、开应用、权限与自身应用限制、操作期间 acting，以及新增截图成功/失败和长按失败后的 acting 恢复。
+
+Phone Use 单测使用 FakeController，不是真实跨应用操作；Robolectric 不是 Android 模拟器或一加真机。界面渲染、WMS 避让、触摸恢复、停止手势链及模型端工具调用仍需运行时验收。没有使用用户 API Key 或真实聊天数据库。
+
+## Android 11 运行时
+
+本轮尝试了无 KVM 的 API30 / Google APIs / x86_64 软件模拟器，使用独立测试 AVD，不涉及用户手机或旧版数据。
+
+| 运行项目 | 实际结果 |
+|---|---|
+| Android 11 系统启动 | 一次观察到 boot completed（241222ms）和 sys.boot_completed=1；另一次重试在40次轮询后仍未就绪 |
+| x86_64 测试 APK 安装 | FAIL_ENVIRONMENT：首次安装返回 `Failure calling service package: Broken pipe (32)`；未获得成功安装结果 |
+| 应用启动、气泡 UI、触摸避让及恢复 | NOT_RUN，安装未成功 |
+| Phone Use 真正读取/手势/文本/截图 | NOT_RUN；运行测试 APK 已编译通过（58s，309任务），未执行成功 |
+| ARM64 最终 APK 的 Android 11 实际安装 | NOT_RUN；已完成最终 APK 的静态兼容性与原签名核验 |
+| 旧 194 → 新 197 的实际覆盖与用户数据 | REAL_DEVICE_PENDING |
+
+没有把模拟器启动、服务声明或 JVM FakeController 测试冒充实际手机操作通过。PhoneUseRuntimeSmokeTest 源码随包提供，用于无私人数据的 API30 测试环境，直接调用真实控制器；它不配置模型、不测试完整 AI 任务链，也不替代真实气泡遮挡与停止操作验收。模拟器及环境问题没有通过换包名、换密钥、卸载用户旧版或清除用户数据解决。
+
+## 材料可访问性与安全
+
+任务书与两份原签名材料已从指定文件获取；已读取私有仓库所列文档、补丁、脚本、指纹及旧 Release 元数据。旧 Release APK 直链在本地未认证下载返回 404，连接器不提供 Release 二进制下载；Library 未找到旧 APK。因此未将旧 APK 的历史结果算成本轮安装/升级测试。
+
+原签名 ZIP、密码文件和提取的密钥仅在受限本地目录用于签名，未纳入源码、构建日志或交付附件。一次扩展文件检索意外在当前会话工具结果中返回了密码片段；这不应发生，已停止该检索路径。该片段未写入源码、构建日志、交付附件或 GitHub；没有修改原私钥或证书。当前没有公开发布或第三方获取签名材料的证据。若需进一步收紧密码访问，可另行重设同一密钥库的保护密码，不必更换私钥或证书。未访问用户手机、正式包、模型凭据或聊天数据。交付前对产物进行私钥/密码排除检查。没有修改公共仓库或私有 main，没有发布 GitHub Release。

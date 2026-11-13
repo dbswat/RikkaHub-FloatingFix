@@ -4,7 +4,7 @@ if [[ ${1:-} == --help ]]; then
   echo 'Use from the extracted project root (sources/ and patched-maven/ alongside deliverables/).'
   echo 'Requires JDK 21, Android SDK, pnpm 11 and network access.'
   echo 'Set FLOATINGFIX_KEYSTORE and FLOATINGFIX_PASSWORD_FILE to your saved private signing files.'
-  echo 'Optional: FLOATINGFIX_VERSION_CODE, RIKKA_GRADLE, FX_GRADLE, RUN_FX_TESTS=1.'
+  echo 'Optional: FLOATINGFIX_VERSION_CODE (default 197), RIKKA_GRADLE, FX_GRADLE, RUN_FX_TESTS=1, RUN_PHONE_TESTS=1.'
   exit 0
 fi
 kit="$(cd "$(dirname "$0")/.." && pwd)"
@@ -52,6 +52,12 @@ rk="${RIKKA_GRADLE:-$kit/sources/rikkahub/gradlew}"
  "$rk" --no-daemon --no-configuration-cache --max-workers="${GRADLE_WORKERS:-2}" \
    -Dorg.gradle.jvmargs='-Xmx4g -Dfile.encoding=UTF-8' \
    -Pkotlin.compiler.execution.strategy=in-process assembleGithubDebug
+ if [[ ${RUN_PHONE_TESTS:-0} == 1 ]]; then
+   "$rk" --no-daemon --no-configuration-cache --max-workers=2 \
+     -Dorg.gradle.jvmargs='-Xmx4g' -Pkotlin.compiler.execution.strategy=in-process \
+     :app:testGithubDebugUnitTest \
+     --tests '*PhoneUseToolTest' --tests '*ChatFloatingTrackerTest' --tests '*FloatingChatUiStateTest'
+ fi
  "$rk" --no-daemon --no-configuration-cache --max-workers=2 \
    -I "$kit/deliverables/dependency-evidence.init.gradle" \
    :app:floatingFixDependencyEvidence :app:dependencyInsight --configuration githubDebugRuntimeClasspath --dependency floatingx

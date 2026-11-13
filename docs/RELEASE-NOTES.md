@@ -1,19 +1,12 @@
-## 版本
-基于 RikkaHub 3.1.1 / FloatingX 3.0.0；非官方 Android 11 / arm64-v8a Debug 构建。包名 me.rerere.rikkahub.debug，versionName 3.1.1，versionCode 194，minSdk 26。
+# RikkaHub 3.2.0 FloatingFix — v3.2.0-floatingfix.1
 
-## 修复
-在首次 show 且尚未定位时补充 applyLayout，处理后台生成时浮窗已注册但 GONE/0×0 的首次布局循环依赖，保留气泡、聊天面板及后台生成。
+非官方私用 GitHub Debug / ARM64 构建，包名 me.rerere.rikkahub.debug，版本 3.2.0 / 197，minSdk 26。沿用原证书，支持同包名保留数据覆盖升级的技术条件。
 
-## 真机核心验证
-用户于2026-10-25确认：一加8T / 氢OS11 / Android11，气泡正常出现、面板正常展开、AI流式内容正常显示、基本交互正常。ONEPLUS_ANDROID11_CORE_FUNCTION_TEST=PASSED（用户报告）。历史262项测试通过，本轮未重跑、未重建。
+保留 FloatingFix 首次定位修复及官方 Phone Use。使用已交付 APK 和对应源码，不重新开发或编译。289 项历史自动测试通过；原签名、版本、依赖与 DEX 核验通过。用户报告一加 8T 氢 OS 11 实机验证通过，归档本轮未独立连接设备，未扩大到所有 Phone Use 动作或其他机型。
 
-## 限制和安装
-非官方预发布；独立配置模型及设置。长期稳定性、其他设备、旋转、TTS并存、后台冻结和动画边缘未全面验证。Debug不能保证自动更新。无需卸载正式版；出现包名或签名冲突应停止。后续覆盖升级需同包名、原签名及更高versionCode。
+APK SHA-256：`c9644972dac92d951c23fed04f80bb97c886c5774e817d1b5f0e1974abf90637`。
+证书 SHA-256：`7fdd637503c73726b593a1c713970590bf374946ec780c4d66298f2143a1d8a6`。
 
-## 文件验证及源码
-APK：RikkaHub-3.1.1-FloatingFix-arm64-debug.apk；大小59,418,158字节；APK v2签名有效（历史验收），本轮重新计算SHA256一致：
-`f51d47092f56f85ed55e29e18fcacc8d40d0bdb3b75c0b65f91ded158eaa298d`
+发布状态 PENDING_UPLOAD。APK、完整 Corresponding Source、补丁、原始构建报告、指南与 SHA256SUMS 已准备并校验，尚未同步为 GitHub Release 附件。不得据此认为新版 Release 已发布；旧 Release/标签在成功上传和回读前保留。
 
-证书SHA256：`7fdd637503c73726b593a1c713970590bf374946ec780c4d66298f2143a1d8a6`。
-
-同tag提供固定源码引用、完整补丁和脚本；Corresponding-Source.zip提供修改源码、许可证和构建说明。私钥/密码未上传。RikkaHub AGPL-3.0；FloatingX MIT。
+安装前自行导出备份，覆盖更新，不卸载、不清数据。保留 RikkaHub AGPL-3.0、FloatingX MIT 许可证。签名材料不在附件中。

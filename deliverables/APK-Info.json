@@ -1,0 +1,16 @@
+{
+  "flavor": "github",
+  "buildType": "debug",
+  "applicationId": "me.rerere.rikkahub.debug",
+  "versionName": "3.2.0",
+  "versionCode": 197,
+  "deliveryABI": "arm64-v8a",
+  "size_bytes": 60504445,
+  "apk_sha256": "c9644972dac92d951c23fed04f80bb97c886c5774e817d1b5f0e1974abf90637",
+  "certificate_sha256": "7fdd637503c73726b593a1c713970590bf374946ec780c4d66298f2143a1d8a6",
+  "signature_scheme": "APK v2",
+  "minSdk": 26,
+  "targetSdk": 37,
+  "compileSdk": "37.2",
+  "real_device_test": "REAL_DEVICE_PENDING"
+}

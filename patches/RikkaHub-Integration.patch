@@ -1,14 +1,14 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 2860b80..19948c5 100644
+index 028921f..726bc1d 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
 @@ -26,7 +26,7 @@ android {
          applicationId = "me.rerere.rikkahub"
          minSdk = 26
          targetSdk = 37
--        versionCode = 194
-+        versionCode = providers.environmentVariable("FLOATINGFIX_VERSION_CODE").orNull?.toInt() ?: 194
-         versionName = "3.1.1"
+-        versionCode = 196
++        versionCode = providers.environmentVariable("FLOATINGFIX_VERSION_CODE").orNull?.toInt() ?: 197
+         versionName = "3.2.0"
  
          testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 @@ -84,6 +84,12 @@ android {
@@ -24,7 +24,7 @@ index 2860b80..19948c5 100644
              buildConfigField("String", "VERSION_NAME", "\"${android.defaultConfig.versionName}\"")
              buildConfigField("String", "VERSION_CODE", "\"${android.defaultConfig.versionCode}\"")
          }
-@@ -361,3 +367,8 @@ dependencies {
+@@ -362,3 +368,8 @@ dependencies {
      debugImplementation(libs.androidx.ui.tooling)
      debugImplementation(libs.androidx.ui.test.manifest)
  }
@@ -106,7 +106,7 @@ index 0000000..b13a80b
 +    </shortcut>
 +</shortcuts>
 diff --git a/settings.gradle.kts b/settings.gradle.kts
-index e88df7d..3a3f90a 100644
+index 65cce72..512c149 100644
 --- a/settings.gradle.kts
 +++ b/settings.gradle.kts
 @@ -28,6 +28,15 @@ dependencyResolutionManagement {

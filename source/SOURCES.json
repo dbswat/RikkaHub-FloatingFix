@@ -1,15 +1,20 @@
 {
   "RikkaHub": {
     "repository": "https://github.com/rikkahub/rikkahub",
-    "tag": "3.1.1",
-    "commit": "ad2c4430d50ba52392b2941367f98ef59614cb73"
+    "tag": "3.2.0",
+    "commit": "e033a47d395fe57d16db2144069c3abdb7117547"
   },
   "FloatingX": {
     "repository": "https://github.com/Petterpx/FloatingX",
     "tag": "3.0.0",
     "commit": "e4abf8cb6fd5a54cbacb1926a5cf827a68a00623"
   },
-  "material-color-utilities": {
-    "commit": "5b3618b16fdc3825e21d5679bafd144662088ea1"
+  "build": {
+    "flavor": "github",
+    "buildType": "debug",
+    "applicationId": "me.rerere.rikkahub.debug",
+    "versionName": "3.2.0",
+    "versionCode": 197,
+    "deliveryABI": "arm64-v8a"
   }
 }

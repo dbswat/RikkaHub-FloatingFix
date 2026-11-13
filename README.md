@@ -1,27 +1,37 @@
-# RikkaHub FloatingFix
+# RikkaHub FloatingFix 3.2.0
 
-非官方修改版，Private 维护仓库，无官方认证或背书。
+非官方修改版，私有维护仓库，无官方认证或背书。当前 main 仅维护 **3.2.0 / 197**，不并行维护旧版发布线。
 
-基于 RikkaHub 3.1.1 / FloatingX 3.0.0，方案 B 在首次显示路径补充初始定位调用，处理后台悬浮窗已注册但不显示的问题。
+| 项目 | 当前值 |
+|---|---|
+| 上游 | RikkaHub 3.2.0 / `e033a47d395fe57d16db2144069c3abdb7117547` |
+| FloatingX | 3.0.0 / `e4abf8cb6fd5a54cbacb1926a5cf827a68a00623` |
+| 包名 | `me.rerere.rikkahub.debug` |
+| 版本 | 3.2.0 / 197 |
+| 渠道 / 架构 | GitHub Debug / arm64-v8a |
+| Android | minSdk 26；设备 A 为 Android 11 |
+| APK 大小 | 60,504,445 字节 |
+| APK SHA-256 | `c9644972dac92d951c23fed04f80bb97c886c5774e817d1b5f0e1974abf90637` |
+| 证书 SHA-256 | `7fdd637503c73726b593a1c713970590bf374946ec780c4d66298f2143a1d8a6` |
 
-- tag: v3.1.1-floatingfix.1（Pre-release）
-- versionName: 3.1.1；versionCode: 194；applicationId: me.rerere.rikkahub.debug
-- minSdk: 26；架构: arm64-v8a；文件大小: 59,418,158 字节
-- APK SHA256: `f51d47092f56f85ed55e29e18fcacc8d40d0bdb3b75c0b65f91ded158eaa298d`
-- 签名: APK v2 有效；证书 SHA256: `7fdd637503c73726b593a1c713970590bf374946ec780c4d66298f2143a1d8a6`
+保留 FloatingFix 首次显示未定位时的最小定位引导，保留官方 3.2.0 Phone Use、后台生成、气泡、聊天面板、流式内容、模型与对话功能。没有重写手机自动化框架。
 
-已在一加 8T / 氢 OS 11 / Android 11 真机验证后台气泡显示、聊天面板展开及 AI 流式内容显示。此结果由用户于 2026-10-25 报告，并非本轮独立设备复验。ONEPLUS_ANDROID11_CORE_FUNCTION_TEST=PASSED。
+## 验证
 
-历史记录：真实构建、依赖及 DEX 验收通过，262 项回归测试通过；本轮未重新构建、重跑测试或连接设备。长期稳定性、其他设备、旋转、TTS 并存及省电冻结场景尚未全面验证。
+已交付构建的 289 项 JVM/Robolectric 定向测试通过，最终 APK 原签名、包名、版本、DEX 修复及实际依赖核验通过。本次归档只复核既有文件，不重新编译或重跑历史测试。用户在本次授权中确认 3.2.0 已经实机验证；此项为用户报告，非归档过程独立设备复测，未据此声称 Phone Use 的每个动作均有独立实测记录。详见 [测试记录](docs/TEST-REPORT.md)。
 
-## 源码和重建
+## 发布状态
 
-对应 tag 内包含 source/SOURCES.json 固定 commit、全部 patches/、构建/验收脚本及构建说明。运行 scripts/prepare-source.sh 获取固定源码、官方子模块并应用全部补丁，再按 docs/BUILD-REPORT.md 准备环境与外部签名，执行 scripts/build-debug.sh。这是源码获取配置，不是自动升级工具。
+目标 Release 为 `v3.2.0-floatingfix.1`，当前 **PENDING_UPLOAD**：main 的归档文件与版本已更新，Release 及二进制附件尚未上传。旧 Release/标签仅按安全切换条件临时保留，不代表当前维护版本；只有新版附件上传并回读验证后才删除。详见 [归档状态](docs/ARCHIVE-STATUS.md)。
 
-Release 同时提供重新整理的 Corresponding-Source.zip，含对应修改源码与完整脚本，不含旧 Git 历史、日志、SDK、缓存、keystore 或密码。APK 接收者应同时获得源码与许可证；私有可见性不免除相应义务。
+## 源码与重建
 
-## 安装和升级
+[source/SOURCES.json](source/SOURCES.json) 固定上游提交；[patches/](patches/) 提供全部修补及定向测试；[source/ARTIFACTS.json](source/ARTIFACTS.json) 固定已交付 APK、完整对应源码归档及附件哈希。完整 Corresponding Source 包含全部新版应用源码、Phone Use GitHub 服务/主工具实现、FloatingX 修改源码、许可证及构建资料。
 
-测试版与正式包独立；不应要求卸载正式版。出现包名或签名冲突先停止检查。模型与设置需独立配置。Debug 不能保证自动更新；后续使用相同包名、原签名私钥和更高 versionCode 才具备覆盖升级条件。私钥与密码须在 GitHub 外私密备份；本仓库仅记录公开指纹与 alias rikkahub-floatingfix。
+运行 `scripts/prepare-source.sh` 获取固定源码并应用补丁，按 [构建说明](docs/UPDATE-GUIDE.md) 配置环境后运行 `scripts/build-debug.sh`。原密钥与密码由仓库外路径提供，脚本不生成替代密钥。
 
-详见 docs/UPDATE-GUIDE.md、TEST-REPORT.md、SECURITY.md。源码许可证：RikkaHub AGPL-3.0；FloatingX MIT，保留上游署名。
+## 覆盖升级
+
+同包名、同原证书、更高 versionCode 已由最终 APK 核验。升级前自行导出备份，直接选择更新，不卸载、不清数据；正式包 `me.rerere.rikkahub` 保持独立。回退不是直接安装低版本 APK，见 [升级与回退](docs/UPGRADE-AND-ROLLBACK.md)。
+
+RikkaHub 为 AGPL-3.0，FloatingX 为 MIT；保留许可证与上游署名。私有仓库不免除向 APK 接收者提供相应源码的义务。签名材料和个人凭据不进入仓库或 Release。

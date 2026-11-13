@@ -25,6 +25,9 @@ apk,out,cert=sys.argv[1:];out=pathlib.Path(out)
 b=(out/'badging.txt').read_text();m=(out/'manifest.txt').read_text();s=(out/'signature.txt').read_text()
 assert "package: name='me.rerere.rikkahub.debug'" in b, 'Wrong package'
 api=int(re.search(r"sdkVersion:'(\d+)'",b)[1]);assert api<=30, 'Android 11 incompatible minSdk'
+assert "versionCode='197'" in b and "versionName='3.2.0'" in b, 'Wrong version'
+assert 'PhoneUseAccessibilityService' in m, 'Phone Use service missing'
+assert 'android.permission.BIND_ACCESSIBILITY_SERVICE' in m, 'Phone Use service permission missing'
 assert 'sharedUserId' not in m, 'Unexpected shared UID'
 assert 'android.permission.SYSTEM_ALERT_WINDOW' in m, 'Overlay permission missing'
 auth=re.findall(r'android:authorities[^\n]*="([^"]+)"',m)

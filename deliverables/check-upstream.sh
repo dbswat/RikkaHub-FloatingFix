@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ ${1:-} == --help ]]; then
- echo 'check-upstream.sh [RikkaHub ref, default 3.1.1] [FloatingX ref, default 3.0.0]'
+ echo 'check-upstream.sh [RikkaHub ref, default 3.2.0] [FloatingX ref, default 3.0.0]'
  echo 'Read-only remote checks. Prints current tags and selected source; never auto-applies a patch.'
  exit 0
 fi
-rk_ref="${1:-3.1.1}"; fx_ref="${2:-3.0.0}"
+rk_ref="${1:-3.2.0}"; fx_ref="${2:-3.0.0}"
 kit="$(cd "$(dirname "$0")/.." && pwd)"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 for spec in 'rikkahub/rikkahub' 'Petterpx/FloatingX'; do
