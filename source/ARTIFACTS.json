@@ -1,7 +1,7 @@
 {
   "version": "3.3.1",
   "versionCode": 199,
-  "release_status": "PENDING_RELEASE_CREATION_AND_ASSET_UPLOAD",
+  "release_status": "PUBLISHED_VERIFIED",
   "signing_status": "SIGNED_VERIFIED",
   "real_device_test": "USER_REPORTED_PASS",
   "published_rollback_baseline": "v3.2.0-floatingfix.1",
