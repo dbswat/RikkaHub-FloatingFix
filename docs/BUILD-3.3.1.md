@@ -12,7 +12,7 @@ bash scripts/prepare-source.sh
 RUN_FX_TESTS=1 RUN_PHONE_TESTS=1 bash scripts/build-debug.sh
 ```
 
-对应源码包中的 `sources/` 已包含五份补丁，可直接进入构建。构建先向本地 `patched-maven/` 发布 FloatingX，再组装 GitHub Debug 并比对运行时实际解析的 AAR SHA-256。由专属 Maven 源解析 FloatingX，修补产物缺失会使解析失败。可用 `FX_GRADLE`、`RIKKA_GRADLE` 指向同版本 Gradle，并设置 `GRADLE_WORKERS` 与 `RIKKA_HEAP` 配合可用内存。默认 versionCode 为 199。
+对应源码包中的 `sources/` 已包含五份补丁，可直接进入构建。构建先向本地 `patched-maven/` 发布 FloatingX，再组装 GitHub Debug 并比对运行时实际解析的 AAR SHA-256。由专属 Maven 源解析 FloatingX，修补产物缺失会使解析失败。可用 `FX_GRADLE`、`RIKKA_GRADLE` 指向同版本 Gradle，并设置 `GRADLE_WORKERS` 与 `RIKKA_HEAP` 配合可用内存。默认 versionCode 为 199。本轮云端打包重试使用 `GRADLE_WORKERS=1 RIKKA_HEAP=2800m`。
 
 在 `sources/rikkahub/app/build/outputs/apk/github/debug/` 选取文件名含 `arm64-v8a` 的未签名产物，避免误选 x86_64 或 universal。下面的示例使用实际文件名代替占位符。
 

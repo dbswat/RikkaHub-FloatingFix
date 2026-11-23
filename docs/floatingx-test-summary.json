@@ -1,23 +1,23 @@
 {
-  "floatingx-core": {
+  "core": {
     "tests": 142,
     "failures": 0,
     "errors": 0,
     "skipped": 0
   },
-  "floatingx-system": {
+  "system": {
     "tests": 63,
     "failures": 0,
     "errors": 0,
     "skipped": 0
   },
-  "floatingx-compose": {
+  "compose": {
     "tests": 25,
     "failures": 0,
     "errors": 0,
     "skipped": 0
   },
-  "floatingx-app": {
+  "app": {
     "tests": 32,
     "failures": 0,
     "errors": 0,

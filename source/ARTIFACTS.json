@@ -1,58 +1,30 @@
 {
-  "version": "3.2.0",
-  "versionCode": 197,
-  "planned_release_tag": "v3.2.0-floatingfix.1",
-  "release_status": "PENDING_UPLOAD",
+  "version": "3.3.1",
+  "versionCode": 199,
+  "release_status": "NOT_PUBLISHED",
+  "signing_status": "UNSIGNED",
+  "real_device_test": "NOT_RUN",
+  "published_rollback_baseline": "v3.2.0-floatingfix.1",
   "files": [
     {
-      "name": "APK-Info.json",
-      "size_bytes": 512,
-      "sha256": "8bec7a686405ea7e61ddfbdddc9f48b5f2951de40da4db24267e5e403ac0b96b"
+      "name": "RikkaHub-3.3.1-FloatingFix-Build-and-Test-Report.md",
+      "size_bytes": 6296,
+      "sha256": "34a141fc7d21cd97ce63abc91ecf4de887efeed5427784118088282a056f3d63"
     },
     {
-      "name": "Build-and-Test-Report.md",
-      "size_bytes": 7720,
-      "sha256": "94bfd5c7683caa058cc31e3f88bf984f3b74989be5b65c18e6a3fa874ce4c6c5"
+      "name": "RikkaHub-3.3.1-FloatingFix-Corresponding-Source.zip",
+      "size_bytes": 54102341,
+      "sha256": "73aa0d48c82cb2683066b58f48a8297eb7e8741bd7cc42f3d74d85d93d94e81f"
     },
     {
-      "name": "OnePlus8T-Test-Guide.md",
-      "size_bytes": 2842,
-      "sha256": "a0178879fe00b81b26a3d67b49b0f8d88fffeaa46322081885231079d9aa5283"
+      "name": "RikkaHub-3.3.1-FloatingFix-SHA256SUMS.txt",
+      "size_bytes": 354,
+      "sha256": "630bcace203af3b91fb2abf565c8b3cdd004caba930a8b8071841281c4fffb13"
     },
     {
-      "name": "Release-Notes.md",
-      "size_bytes": 1247,
-      "sha256": "6f1700cdf3544df2cde768b1026b0d27427a7f56af28c25f1c49ecf53a513257"
-    },
-    {
-      "name": "RikkaHub-3.2.0-FloatingFix-Corresponding-Source.zip",
-      "size_bytes": 55530733,
-      "sha256": "522e54da5150e0235aa524382e5e57b0079583e2642111404bd383e888eee115"
-    },
-    {
-      "name": "RikkaHub-3.2.0-FloatingFix-Patches.zip",
-      "size_bytes": 6357,
-      "sha256": "a493f197f9ff35d8d38ca7760995852d2429258fab88aa4e43759d8d7c62f891"
-    },
-    {
-      "name": "RikkaHub-3.2.0-FloatingFix-Reports-and-Guides.zip",
-      "size_bytes": 10733,
-      "sha256": "82226d29076cf57a9a28691cc002338939883ce7d704774a36a9f1dfea6b1505"
-    },
-    {
-      "name": "RikkaHub-3.2.0-FloatingFix-arm64-debug.apk",
-      "size_bytes": 60504445,
-      "sha256": "c9644972dac92d951c23fed04f80bb97c886c5774e817d1b5f0e1974abf90637"
-    },
-    {
-      "name": "SHA256SUMS",
-      "size_bytes": 882,
-      "sha256": "cc6964650a850f91a16a8abd34a6ee012242caa8ee0a0a780d1b956559a6cfe3"
-    },
-    {
-      "name": "Upgrade-and-Rollback.md",
-      "size_bytes": 1242,
-      "sha256": "86c98d9f721e9ecdc238f3f46cbd0b13f975e602121d552f03e5c05e6a4100c5"
+      "name": "RikkaHub-3.3.1-FloatingFix-arm64-debug-UNSIGNED.apk",
+      "size_bytes": 60755663,
+      "sha256": "45e0eab29202cc753f0d1070c278fbdbc0da7967eb2cd8fcfdbdbc2c12d67b3d"
     }
   ]
 }

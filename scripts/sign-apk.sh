@@ -25,8 +25,9 @@ actual="$("$JAVA_HOME/bin/keytool" -exportcert -keystore "$FLOATINGFIX_KEYSTORE"
   -storepass:file "$FLOATINGFIX_PASSWORD_FILE" -alias rikkahub-floatingfix | sha256sum | cut -d' ' -f1)"
 expected="$(tr -d '\r\n' <"$kit/deliverables/SIGNING-CERT-SHA256.txt")"
 [[ $actual == "$expected" ]] || { echo 'Original signer fingerprint mismatch.' >&2; exit 1; }
+# apksigner first tries the keystore password for the key when --key-pass is absent.
 "$bt/apksigner" sign --ks "$FLOATINGFIX_KEYSTORE" --ks-key-alias rikkahub-floatingfix \
-  --ks-pass "file:$FLOATINGFIX_PASSWORD_FILE" --key-pass "file:$FLOATINGFIX_PASSWORD_FILE" \
+  --ks-pass "file:$FLOATINGFIX_PASSWORD_FILE" \
   --out "$temp/$(basename "$output")" "$input"
 bash "$kit/scripts/verify-apk.sh" "$temp/$(basename "$output")" "$temp/signed-evidence"
 mv -T -n -- "$temp/$(basename "$output")" "$output"

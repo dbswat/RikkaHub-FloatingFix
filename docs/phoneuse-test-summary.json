@@ -1,18 +1,18 @@
 {
-  "me.rerere.rikkahub.ui.floating.FloatingChatUiStateTest": {
-    "tests": 4,
+  "PhoneUseToolTest": {
+    "tests": 17,
     "failures": 0,
     "errors": 0,
     "skipped": 0
   },
-  "me.rerere.rikkahub.service.ChatFloatingTrackerTest": {
+  "ChatFloatingTrackerTest": {
     "tests": 8,
     "failures": 0,
     "errors": 0,
     "skipped": 0
   },
-  "me.rerere.rikkahub.data.ai.tools.PhoneUseToolTest": {
-    "tests": 15,
+  "FloatingChatUiStateTest": {
+    "tests": 4,
     "failures": 0,
     "errors": 0,
     "skipped": 0
