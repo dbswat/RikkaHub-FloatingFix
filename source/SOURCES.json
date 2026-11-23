@@ -1,8 +1,8 @@
 {
   "RikkaHub": {
     "repository": "https://github.com/rikkahub/rikkahub",
-    "tag": "3.2.0",
-    "commit": "e033a47d395fe57d16db2144069c3abdb7117547"
+    "tag": "3.3.1",
+    "commit": "2435dbdf4690fe26d424b8d1ab778bcde9c6cd75"
   },
   "FloatingX": {
     "repository": "https://github.com/Petterpx/FloatingX",
@@ -13,8 +13,8 @@
     "flavor": "github",
     "buildType": "debug",
     "applicationId": "me.rerere.rikkahub.debug",
-    "versionName": "3.2.0",
-    "versionCode": 197,
+    "versionName": "3.3.1",
+    "versionCode": 199,
     "deliveryABI": "arm64-v8a"
   }
 }

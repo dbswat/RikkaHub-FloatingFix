@@ -1,30 +1,26 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 028921f..726bc1d 100644
+index ce3f348..0eadc80 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
 @@ -26,7 +26,7 @@ android {
          applicationId = "me.rerere.rikkahub"
          minSdk = 26
          targetSdk = 37
--        versionCode = 196
-+        versionCode = providers.environmentVariable("FLOATINGFIX_VERSION_CODE").orNull?.toInt() ?: 197
-         versionName = "3.2.0"
+-        versionCode = 198
++        versionCode = providers.environmentVariable("FLOATINGFIX_VERSION_CODE").orNull?.toInt() ?: 199
+         versionName = "3.3.1"
  
          testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-@@ -84,6 +84,12 @@ android {
+@@ -84,6 +84,8 @@ android {
          }
          debug {
              applicationIdSuffix = ".debug"
-+            signingConfig = signingConfigs.getByName("debug").apply {
-+                storeFile = file(requireNotNull(System.getenv("FLOATINGFIX_KEYSTORE")))
-+                storePassword = requireNotNull(System.getenv("FLOATINGFIX_STORE_PASSWORD"))
-+                keyAlias = "rikkahub-floatingfix"
-+                keyPassword = requireNotNull(System.getenv("FLOATINGFIX_KEY_PASSWORD"))
-+            }
++            // The kit signs the selected APK separately with the original key.
++            signingConfig = null
              buildConfigField("String", "VERSION_NAME", "\"${android.defaultConfig.versionName}\"")
              buildConfigField("String", "VERSION_CODE", "\"${android.defaultConfig.versionCode}\"")
          }
-@@ -362,3 +368,8 @@ dependencies {
+@@ -362,3 +364,8 @@ dependencies {
      debugImplementation(libs.androidx.ui.tooling)
      debugImplementation(libs.androidx.ui.test.manifest)
  }

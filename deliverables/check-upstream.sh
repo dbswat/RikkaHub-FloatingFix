@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ ${1:-} == --help ]]; then
- echo 'check-upstream.sh [RikkaHub ref, default 3.2.0] [FloatingX ref, default 3.0.0]'
+ echo 'check-upstream.sh [RikkaHub ref, default 3.3.1] [FloatingX ref, default 3.0.0]'
  echo 'Read-only remote checks. Prints current tags and selected source; never auto-applies a patch.'
  exit 0
 fi
-rk_ref="${1:-3.2.0}"; fx_ref="${2:-3.0.0}"
+rk_ref="${1:-3.3.1}"; fx_ref="${2:-3.0.0}"
 kit="$(cd "$(dirname "$0")/.." && pwd)"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 for spec in 'rikkahub/rikkahub' 'Petterpx/FloatingX'; do
@@ -22,7 +22,7 @@ if [[ ! -f $file ]]; then
  echo 'ARCHITECTURE_CHANGED: inspect the new overlay implementation; do not apply this patch.'; exit 2
 fi
 sed -n '/override fun setContentVisible/,/^    }/p' "$file"
-if git -C "$tmp/fx" apply --check "$kit/deliverables/FloatingFix.patch"; then
+if git -C "$tmp/fx" apply --check "$kit/patches/FloatingFix.patch"; then
  echo 'PATCH_CONTEXT_APPLIES: review lifecycle and dependency compatibility before applying.'
 else
  echo 'PATCH_CONTEXT_CHANGED: may be fixed upstream or refactored; manual code review required.'
