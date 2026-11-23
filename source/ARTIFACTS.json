@@ -1,15 +1,15 @@
 {
   "version": "3.3.1",
   "versionCode": 199,
-  "release_status": "NOT_PUBLISHED",
-  "signing_status": "UNSIGNED",
-  "real_device_test": "NOT_RUN",
+  "release_status": "PENDING_RELEASE_CREATION_AND_ASSET_UPLOAD",
+  "signing_status": "SIGNED_VERIFIED",
+  "real_device_test": "USER_REPORTED_PASS",
   "published_rollback_baseline": "v3.2.0-floatingfix.1",
   "files": [
     {
-      "name": "RikkaHub-3.3.1-FloatingFix-Build-and-Test-Report.md",
-      "size_bytes": 6296,
-      "sha256": "34a141fc7d21cd97ce63abc91ecf4de887efeed5427784118088282a056f3d63"
+      "name": "RikkaHub-3.3.1-FloatingFix-arm64-debug-SIGNED-v2.apk",
+      "size_bytes": 60757693,
+      "sha256": "c087995c2583167ea8a9a323767b06109d7dcc7ff921f615e41812ef543ea96b"
     },
     {
       "name": "RikkaHub-3.3.1-FloatingFix-Corresponding-Source.zip",
@@ -17,14 +17,14 @@
       "sha256": "73aa0d48c82cb2683066b58f48a8297eb7e8741bd7cc42f3d74d85d93d94e81f"
     },
     {
-      "name": "RikkaHub-3.3.1-FloatingFix-SHA256SUMS.txt",
-      "size_bytes": 354,
-      "sha256": "630bcace203af3b91fb2abf565c8b3cdd004caba930a8b8071841281c4fffb13"
-    },
-    {
-      "name": "RikkaHub-3.3.1-FloatingFix-arm64-debug-UNSIGNED.apk",
-      "size_bytes": 60755663,
-      "sha256": "45e0eab29202cc753f0d1070c278fbdbc0da7967eb2cd8fcfdbdbc2c12d67b3d"
+      "name": "RikkaHub-3.3.1-FloatingFix-Build-and-Test-Report.md",
+      "size_bytes": 6296,
+      "sha256": "34a141fc7d21cd97ce63abc91ecf4de887efeed5427784118088282a056f3d63"
     }
-  ]
+  ],
+  "planned_release_tag": "v3.3.1-floatingfix.1",
+  "device_test_evidence": "User confirms all acceptance checks passed on 2026-11-23; individual UI/Phone Use logs not independently archived",
+  "signed_apk_sha256": "c087995c2583167ea8a9a323767b06109d7dcc7ff921f615e41812ef543ea96b",
+  "unsigned_build_sha256": "45e0eab29202cc753f0d1070c278fbdbc0da7967eb2cd8fcfdbdbc2c12d67b3d",
+  "certificate_sha256": "7fdd637503c73726b593a1c713970590bf374946ec780c4d66298f2143a1d8a6"
 }

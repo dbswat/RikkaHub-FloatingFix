@@ -63,3 +63,14 @@
 | GitHub Release | 3.3.1 未发布。3.2.0 Release 继续作为已发布基线 |
 
 设备 A 的备份、签名验证、逐项测试和回退步骤见 [设备 A 指南](ONEPLUS8T-3.3.1.md)。完整发布条件包括 Android 11 真机体验及已有数据迁移验收。
+
+## 签名及设备 A 后续验收补充（2026-11-23）
+
+本节是上文**云端未签名构建阶段**之后的新验收记录；上文 `NOT_RUN` 不应直接改写为云端实测通过。
+
+- **原签名 APK**：`RikkaHub-3.3.1-FloatingFix-arm64-debug-SIGNED-v2.apk`；60,757,693 字节；SHA-256 `c087995c2583167ea8a9a323767b06109d7dcc7ff921f615e41812ef543ea96b`。设备 A 的 Termux `apksigner verify` 确认 APK v2 有效，原证书 SHA-256 `7fdd637503c73726b593a1c713970590bf374946ec780c4d66298f2143a1d8a6`。
+- **APK 签名前后对应关系**：从 ChatGPT Library 取得原未签名 APK（SHA-256 `45e0eab29202cc753f0d1070c278fbdbc0da7967eb2cd8fcfdbdbc2c12d67b3d`）与签名 APK，逐项比对 1,342 个 ZIP 条目、压缩字节及解压后哈希；内容差异为 0，签名后新增 2,030 字节 APK v2 签名块。详见 [APK 溯源审核](APK-PROVENANCE-3.3.1.md)。
+- **设备 A 的 Termux MCP 实测**：真实 `mcp__Termux__termux_run` 工具成功返回 Android 11/API30/KB2000/arm64-v8a；模型在工具返回后成功续答。CPA 8317、MCP Bridge 18765、Termux MCP 8080 的 localhost TCP 连接成功。
+- **用户确认**：用户于 2026-11-23 表示后续各项实机验收已通过，包含此前已反馈的覆盖安装、悬浮窗与历史数据正常。本报告保留为 `USER_REPORTED_PASS`；未获取新的逐项 Phone Use UI 日志或独立的安装包查询输出，不能表示工具独立完成所有 UI 操作。
+- **无关服务状态**：设备 A 当次只读连接检查中 dsh Web 3080、OFM 18899、Qoder 8326 拒绝连接；未确认根因，未视为 FloatingFix 回归，也未改变服务。
+- **发布状态**：源码和交付清单准备就绪，3.3.1 Release 创建、附件上传及服务端 SHA-256 回读仍待执行；3.2.0 Release 保留。

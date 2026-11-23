@@ -1,6 +1,6 @@
 {
-  "apk": "RikkaHub-3.3.1-FloatingFix-arm64-debug-UNSIGNED.apk",
-  "size_bytes": 60755663,
+  "apk": "RikkaHub-3.3.1-FloatingFix-arm64-debug-SIGNED-v2.apk",
+  "size_bytes": 60757693,
   "package": "me.rerere.rikkahub.debug",
   "versionName": "3.3.1",
   "versionCode": 199,
@@ -27,13 +27,17 @@
     "me.rerere.rikkahub.debug.floatingx.app.init",
     "me.rerere.rikkahub.debug.firebaseinitprovider"
   ],
-  "signer_sha256": null,
+  "signer_sha256": "7fdd637503c73726b593a1c713970590bf374946ec780c4d66298f2143a1d8a6",
   "static_apk_verified": true,
-  "original_signer_verified": false,
-  "real_device_test": "NOT_RUN",
-  "sha256": "45e0eab29202cc753f0d1070c278fbdbc0da7967eb2cd8fcfdbdbc2c12d67b3d",
-  "signing_status": "UNSIGNED",
+  "original_signer_verified": true,
+  "real_device_test": "USER_REPORTED_PASS",
+  "sha256": "c087995c2583167ea8a9a323767b06109d7dcc7ff921f615e41812ef543ea96b",
+  "signing_status": "SIGNED_VERIFIED",
   "delivery_abi": "arm64-v8a",
   "targetSdk": 37,
-  "channel": "githubDebug"
+  "channel": "githubDebug",
+  "certificate_sha256": "7fdd637503c73726b593a1c713970590bf374946ec780c4d66298f2143a1d8a6",
+  "signature_scheme": "APK v2",
+  "termux_mcp": "PASS_2026-11-23",
+  "unsigned_build_sha256": "45e0eab29202cc753f0d1070c278fbdbc0da7967eb2cd8fcfdbdbc2c12d67b3d"
 }
