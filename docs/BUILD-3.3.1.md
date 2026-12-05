@@ -2,7 +2,7 @@
 
 ## 复建环境
 
-在独立目录中使用完整 JDK 21、Android SDK（平台 36、37.0、37.2，Build Tools 35/37）、NDK 28.2.13676358、CMake 3.22.1、Node.js 24 和 pnpm 11。固定 Gradle 为 FloatingX 8.14.3、RikkaHub 9.6.0。用已有工具时先确认版本及宿主可执行性，设备 A 的 Termux 工具链与 Linux x86_64 SDK 二进制的可执行性需分别核对。构建本身可在 Linux 完成，原证书签名安排在已有的受保护环境中。
+在独立目录中使用完整 JDK 21、Android SDK（平台 36、37.0、37.2，Build Tools 35/37）、NDK 28.2.13676358、CMake 3.22.1、Node.js 24 和 pnpm 11。固定 Gradle 为 FloatingX 8.14.3、RikkaHub 9.6.0。用已有工具时先确认版本及宿主可执行性，本地移动终端工具链与 Linux x86_64 SDK 二进制的可执行性需分别核对。构建本身可在 Linux 完成，原证书签名安排在已有的受保护环境中。
 
 ```bash
 export JAVA_HOME=/path/to/jdk-21
@@ -22,7 +22,7 @@ bash scripts/verify-apk.sh --unsigned /path/to/arm64-unsigned.apk evidence/unsig
 
 ## 原证书签名
 
-在设备 A 或可安全使用原签名材料的既有本地环境执行。使用仓库外的原密钥库、原密码文件和已支持的 Build Tools。若设备 A 工具不齐，可在受保护机器上执行全量验证，并在设备 A 本地完成签名及指纹复核。签名脚本校验输入 APK 与密钥身份，用原别名签名，再校验产物，并拒绝覆盖已有输出。
+在可安全使用原签名材料的受保护本地环境执行，使用仓库外的原密钥库、原密码文件和已支持的 Build Tools 完成签名及指纹复核。签名脚本校验输入 APK 与密钥身份，用原别名签名，再校验产物，并拒绝覆盖已有输出。
 
 ```bash
 export FLOATINGFIX_KEYSTORE=/private/path/original.keystore

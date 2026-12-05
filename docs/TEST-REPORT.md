@@ -8,7 +8,7 @@
 
 ## 用户实机反馈
 
-2026-11-13，用户在本次归档授权中明确确认：已经开发完成的 RikkaHub 3.2.0 FloatingFix 已通过用户实机验证。设备 A：一加 8T / 氢 OS 11 / Android 11。记录为 **USER_REPORTED_PASS**，非归档过程独立设备复测。未收到逐项 Phone Use 动作的新明细，不能扩写为所有动作、其他设备或长期稳定性全部通过。
+2026-11-13，用户在本次归档授权中明确确认：已经开发完成的 RikkaHub 3.2.0 FloatingFix 已通过用户实机验证。测试设备：OnePlus 8T / HydrogenOS 11 / Android 11。记录为 **USER_REPORTED_PASS**，非归档过程独立设备复测。未收到逐项 Phone Use 动作的新明细，不能扩写为所有动作、其他设备或长期稳定性全部通过。
 
 ## 限制
 

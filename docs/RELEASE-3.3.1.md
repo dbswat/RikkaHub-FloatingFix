@@ -1,13 +1,13 @@
 # RikkaHub FloatingFix 3.3.1 (199)
 
-**非官方 FloatingFix 私人维护版**。面向 OnePlus 8T / HydrogenOS 11 / Android 11 / ARM64；基于 RikkaHub 3.3.1 和 FloatingX 3.0.0。
+**非官方 FloatingFix 社区维护版**。面向 OnePlus 8T / HydrogenOS 11 / Android 11 / ARM64；基于 RikkaHub 3.3.1 和 FloatingX 3.0.0。
 
 ## 主要变化
 
 - 合并上游 RikkaHub 3.3.1 功能与修复，保持 GitHub Debug 身份 `me.rerere.rikkahub.debug`。
 - 保留 FloatingX 首次显示时的定位和布局修复，最小改动其窗口容器。
 - 保留 Phone Use、悬浮气泡、后台生成、聊天数据迁移等上游实现。
-- 通过 291 项自动化测试；设备 A 原证书签名、v2 验签和 Termux MCP 工具调用通过；用户确认真实设备升级验收全部通过。
+- 通过 291 项自动化测试；测试设备原证书签名、v2 验签和本地 MCP 工具调用通过；用户确认真实设备升级验收全部通过。
 
 ## 正式附件（务必上传并回读校验）
 
